@@ -28,6 +28,11 @@ public class LbraryManagerTest {
     @Test
     void testSizeBooksListAfterInsertions() {
         library.addBook(new Book("Siddhartha"));
+        library.addBook(new Book("The Alchemist"));
+        library.addBook(new Book("Brave new world"));
+
+        assertEquals(3, library.getBooks().size(), "The list size should " +
+                "be 3 after adding three unique books");
     }
 
     @DisplayName("Test that the list contains a specific book in its correct position")
@@ -101,8 +106,5 @@ public class LbraryManagerTest {
         assertEquals("Don Quijote", books.get(0).getTitle());
         assertEquals("The prince", books.get(1).getTitle());
     }
-
-
-
 
 }
